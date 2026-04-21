@@ -1,0 +1,201 @@
+
+<img src="{{ url_for('static', filename='dulces.png') }}" alt="Logo de la empresa" width="100">
+<h2>➕ Agregar destino</h2>
+<form method="post">
+    <label>NOMBRE HOJA LOCAL:</label><br>
+    <input type="text" name="hoja_excel" required><br>
+    <label>ID HOJA DRIVE:</label><br>
+    <input type="text" name="sheet_id" required><br>
+    <label>NOMBRE HOJA DRIVE:</label><br>
+    <input type="text" name="sheet_name" required><br><br>
+    <label>NOMBRE VENDEDOR:</label><br>
+    <input type="text" name="name_vend" required><br><br>
+    <button type="submit">Guardar</button>
+</form>
+<center><a href="{{ url_for('index') }}" class="boton">⬅️ Volver</a></center>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3 {
+    color: #2c3e50;
+    text-align: center;
+}
+
+form {
+    background: #fff;
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #1b2e96;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    background-color: #232d88;
+    color: white;
+    border: none;
+    padding: 10px 0;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #2646ad;
+}
+
+table {
+    border-collapse: collapse;
+    width: 90%;
+    margin: 20px auto;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #2a2db8;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+a {
+    text-decoration: none;
+    color: #2137b6;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a.boton, .btn {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #2d46b9;
+    color: white;
+    border-radius: 6px;
+    margin: 5px;
+    transition: background 0.3s;
+}
+
+a.boton:hover, .btn:hover {
+    background-color: #133cac;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2040a7;
+    color: white;
+    padding: 15px 40px;
+}
+
+header h2 {
+    margin: 0;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    width: 320px;
+    text-align: center;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+}
+
+.login-box input {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.error {
+    color: red;
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    table {
+        width: 100%;
+    }
+    form {
+        width: 90%;
+    }
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+</style>
+
+

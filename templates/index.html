@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>📊 Sincronizador de Carteras</title>
+</head>
+<body>
+    <img src="{{ url_for('static', filename='dulces.png') }}" alt="Logo de la empresa" width="100">
+    
+    <header>
+        <h2>Bienvenido, {{ nombre }}</h2>
+        <a href="{{ url_for('logout') }}" class="boton_cerrar">❌Cerrar sesión</a>
+    </header>
+       <center>
+        <a href="{{ url_for('agregar') }}" class="boton">➕Agregar</a> 
+        <a href="{{ url_for('enviar_todos') }}" class="boton">🔄Actualizar cartera</a>
+       </center>
+    <table>
+        <tr>
+            <th>ID HOJA DRIVE</th>
+            <th>NOMBRE VENDEDOR</th>
+            <th>OPCIONES</th>
+        </tr>
+        {% for d in destinos %}
+        <tr>
+            <td>{{ d[2] }}</td>
+            <td>{{ d[4] }}</td>
+
+            <td>
+                <a href="{{ url_for('editar', id=d[0]) }}">✏️ Editar</a> |
+                <a href="{{ url_for('eliminar', id=d[0]) }}" onclick="return confirm('¿Eliminar este destino?')">🗑️ Eliminar</a> |
+                <a href="{{ url_for('enviar', id=d[0]) }}">🔄Actualizar cartera</a>
+            </td>
+
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+
+
+
+
+<style>
+   
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3 {
+    color: #fff;
+    text-align: center;
+}
+
+form {
+    background: #fff;
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #36c249;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    background-color: #33b62f;
+    color: white;
+    border: none;
+    padding: 10px 0;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #26ad3d;
+}
+
+
+table {
+    border-collapse: collapse;
+    width: 90%;
+    margin: 20px auto;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #2729aa;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+a {
+    text-decoration: none;
+    color: #0d0d0e;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a.boton, .btn {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #2db973;
+    color: white;
+    border-radius: 6px;
+    margin: 5px;
+    transition: background 0.3s;
+}
+
+a.boton:hover, .btn:hover {
+    background-color: #83ac13;
+}
+
+
+
+a.boton_cerrar, .btn {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #918250;
+    color: rgb(255, 255, 255);
+    border-radius: 6px;
+    margin: 5px;
+    transition: background 0.3s;
+}
+
+a.boton_cerrar, .btn:hover {
+    background-color: #1a1817;
+}
+
+
+
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2729aa;
+    color: white;
+    padding: 1px 40px;
+}
+
+header h2 {
+    margin: 0;
+}
+
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    width: 320px;
+    text-align: center;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+}
+
+.login-box input {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.error {
+    color: red;
+    font-size: 14px;
+    text-align: center;
+}
+
+
+@media (max-width: 768px) {
+    table {
+        width: 100%;
+    }
+    form {
+        width: 90%;
+    }
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+</style>
+
+

@@ -1,0 +1,24 @@
+# Java / Python
+target/
+build/
+dist/
+__pycache__/
+*.pyc
+venv/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+
+# Sensibles
+.env
+credenciales.json
+
+# Binarios / empaquetados
+*.exe
+*.zip
